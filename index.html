@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <title>Finora | مدیریت مالی و کارگاه</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div><div class="brand">FINORA</div><small>مدیریت مالی و کارگاه</small></div>
+    <span id="net" class="pill">در حال بررسی اتصال…</span>
+  </header>
+  <main>
+    <section class="welcome">
+      <p class="muted">داشبورد شخصی</p>
+      <h1>سلام، خوش آمدی</h1>
+      <p class="muted">اطلاعات این نسخه فعلاً روی همین دستگاه ذخیره می‌شود.</p>
+    </section>
+    <section class="stats">
+      <article><span>تعداد ستون‌ها</span><strong id="jobCount">۰</strong></article>
+      <article><span>مجموع وزن</span><strong id="weightTotal">۰ kg</strong></article>
+      <article><span>مبلغ کارکرد</span><strong id="incomeTotal">۰ تومان</strong></article>
+    </section>
+    <nav class="tabs">
+      <button class="tab active" data-tab="jobs">ثبت ستون</button>
+      <button class="tab" data-tab="attendance">حضور و غیاب</button>
+      <button class="tab" data-tab="backup">پشتیبان</button>
+    </nav>
+    <section id="jobs" class="panel">
+      <h2>ثبت ستون جدید</h2>
+      <form id="jobForm">
+        <label>کد ستون<input id="code" required maxlength="40" placeholder="مثلاً C-001"></label>
+        <div class="two">
+          <label>وزن (کیلوگرم)<input id="weight" required type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۲۵"></label>
+          <label>نرخ هر کیلو (تومان)<input id="rate" type="number" min="0" step="1" value="1850" required inputmode="numeric"></label>
+        </div>
+        <label>توضیحات (اختیاری)<input id="notes" maxlength="200" placeholder="توضیحات ستون"></label>
+        <button class="primary" type="submit">ذخیره ستون</button>
+      </form>
+      <h2 class="subhead">آخرین ستون‌ها</h2>
+      <div id="jobList" class="records"><p class="empty">هنوز ستونی ثبت نشده است.</p></div>
+    </section>
+    <section id="attendance" class="panel hidden">
+      <h2>حضور و غیاب شرکا</h2>
+      <label>تاریخ روز<input id="workDate" type="date"></label>
+      <div class="people">
+        <label class="person"><input type="checkbox" id="hasan" checked> حسن</label>
+        <label class="person"><input type="checkbox" id="amin" checked> امین</label>
+        <label class="person"><input type="checkbox" id="akbar" checked> اکبر</label>
+      </div>
+      <div class="two">
+        <label>شروع کار<input id="start" type="time" value="08:00"></label>
+        <label>پایان کار<input id="end" type="time" value="17:00"></label>
+      </div>
+      <label>مدت استراحت (دقیقه)<input id="breakMins" type="number" min="0" value="60"></label>
+      <button id="saveAttendance" class="primary">ذخیره حضور و غیاب</button>
+      <h2 class="subhead">روزهای ثبت‌شده</h2>
+      <div id="attendanceList" class="records"><p class="empty">هنوز روزی ثبت نشده است.</p></div>
+    </section>
+    <section id="backup" class="panel hidden">
+      <h2>پشتیبان‌گیری</h2>
+      <p class="muted">در این نسخه، خروجی پشتیبان روی دستگاه ساخته می‌شود. همگام‌سازی ابری را بعد از آماده‌شدن نسخه پایه و انتخاب سرویس رایگان اضافه می‌کنیم.</p>
+      <button id="export" class="primary">دانلود نسخه پشتیبان</button>
+      <label class="import">بازیابی از فایل پشتیبان<input id="importFile" type="file" accept="application/json"></label>
+      <p id="backupMsg" class="muted"></p>
+      <div class="notice">نکته: تا قبل از آزمایش بازیابی و راه‌اندازی همگام‌سازی ابری، اطلاعات حساس و حسابداری نهایی را فقط به این نسخه نسپار.</div>
+    </section>
+  </main>
+  <footer>Finora • نسخه آزمایشی محلی</footer>
+  <script src="app.js"></script>
+</body>
+</html>
